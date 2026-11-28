@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NTT Quiz | Thử thách Cơ sở dữ liệu</title>
+<style>
+:root{--bg:#081226;--panel:#101f3b;--panel2:#172b4d;--text:#f4f7ff;--muted:#a9b8d4;--a:#67e8f9;--b:#9b8cff;--good:#39d98a;--bad:#ff7185}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,Segoe UI,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 10%,#1d3b69 0,transparent 38%),radial-gradient(ellipse at 90% 85%,#34245f 0,transparent 35%),var(--bg);display:grid;place-items:center;padding:24px}
+.wrap{width:min(850px,100%)}.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#071326;font-weight:900;font-size:20px;box-shadow:0 8px 30px #67e8f944}.brand small{display:block;color:var(--muted);letter-spacing:2px;font-size:10px}.brand strong{font-size:18px;letter-spacing:1px}
+.card{background:linear-gradient(145deg,#122342ee,#0d1a32f2);border:1px solid #ffffff18;border-radius:25px;padding:clamp(22px,5vw,42px);box-shadow:0 25px 80px #0007;backdrop-filter:blur(14px)}
+.eyebrow{color:var(--a);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0}.gradient{background:linear-gradient(90deg,var(--a),#b7a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:1.7;max-width:600px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.stat{background:#ffffff0a;border:1px solid #ffffff12;border-radius:13px;padding:12px 16px;color:var(--muted);font-size:13px}.stat b{color:white;display:block;font-size:18px;margin-bottom:3px}
+button{font:inherit;cursor:pointer;border:0}.primary{background:linear-gradient(100deg,var(--a),#9e91ff);color:#071326;font-weight:850;padding:15px 24px;border-radius:13px;box-shadow:0 10px 28px #67e8f933;transition:.2s}.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.secondary{background:#ffffff0c;border:1px solid #ffffff20;color:var(--text);padding:12px 18px;border-radius:12px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin-bottom:16px}.pill{padding:8px 12px;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff16}.progress{height:8px;border-radius:99px;background:#ffffff12;overflow:hidden;margin-bottom:28px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .35s}
+.qtitle{font-size:clamp(21px,4vw,29px);line-height:1.35;margin:10px 0 24px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{min-height:66px;text-align:left;color:var(--text);background:#ffffff09;border:1px solid #ffffff1c;border-radius:14px;padding:14px;display:flex;align-items:center;gap:13px;transition:.18s}.answer:hover:not(:disabled){border-color:var(--a);background:#67e8f911;transform:translateY(-2px)}.letter{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#ffffff12;display:grid;place-items:center;font-weight:800;color:var(--a)}.answer.correct{border-color:var(--good);background:#39d98a18}.answer.wrong{border-color:var(--bad);background:#ff718518}.answer:disabled{cursor:default}.feedback{margin-top:18px;padding:15px;border-radius:13px;line-height:1.55;background:#ffffff0b;color:var(--muted);display:none}.feedback.show{display:block}.feedback.good{border:1px solid #39d98a66}.feedback.bad{border:1px solid #ff718566}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}.hint{font-size:12px;color:var(--muted)}.result{text-align:center}.score{font-size:64px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent;margin:10px}.result h2{font-size:30px;margin:8px}.result p{color:var(--muted);line-height:1.6}.review{margin-top:24px;text-align:left}.review details{background:#ffffff08;border:1px solid #ffffff15;padding:13px 16px;border-radius:12px;margin:9px 0}.review summary{cursor:pointer;font-weight:700}.review p{margin-bottom:0;font-size:14px}.hidden{display:none!important}
+@media(max-width:600px){body{padding:14px}.answers{grid-template-columns:1fr}.card{border-radius:19px}.bottom{align-items:stretch;flex-direction:column}.bottom button{width:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><div class="logo">NTT</div><div><strong>NTT QUIZ</strong><small>LEARN • PLAY • CHALLENGE</small></div></div>
+  <section class="card hero" id="start">
+    <div class="eyebrow">✦ BÀI KIỂM TRA NHANH</div>
+    <h1>Thử thách <span class="gradient">Cơ sở dữ liệu</span></h1>
+    <p>Chinh phục 10 câu hỏi về hệ quản trị cơ sở dữ liệu, hệ cơ sở dữ liệu tập trung và phân tán. Chọn đáp án đúng, tích lũy điểm và xem lời giải sau mỗi câu.</p>
+    <div class="stats"><div class="stat"><b>10</b>Câu hỏi</div><div class="stat"><b>4 lựa chọn</b>Mỗi câu</div><div class="stat"><b>10 điểm</b>Mỗi câu đúng</div></div>
+    <button class="primary" id="startBtn">Bắt đầu ngay&nbsp; →</button>
+  </section>
+  <section class="card hidden" id="game">
+    <div class="topline"><span class="pill" id="counter">CÂU 1 / 10</span><span class="pill" id="scoreNow">⭐ 0 điểm</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="eyebrow" id="category">HỆ QUẢN TRỊ CSDL</div>
+    <h2 class="qtitle" id="question"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="bottom"><span class="hint" id="hint">Chọn một đáp án bạn cho là đúng.</span><button class="primary hidden" id="nextBtn">Câu tiếp theo&nbsp; →</button></div>
+  </section>
+  <section class="card result hidden" id="result">
+    <div class="eyebrow">✦ HOÀN THÀNH THỬ THÁCH</div>
+    <h2 id="resultTitle">Bạn đã hoàn thành!</h2>
+    <div class="score" id="finalScore">0/100</div>
+    <p id="resultText"></p>
+    <button class="primary" id="againBtn">Chơi lại&nbsp; ↻</button>
+    <div class="review" id="review"><h3>Đáp án và giải thích</h3></div>
+  </section>
+</main>
+<script>
+const questions = [
+ {c:"Khái niệm hệ QTCSDL",q:"Hệ quản trị cơ sở dữ liệu (QTCSDL) là gì?",a:["Một thiết bị dùng để lưu trữ dữ liệu","Phần mềm chuyên dụng giúp lưu trữ, cập nhật, truy xuất và bảo mật dữ liệu","Một trang web dùng để tìm kiếm thông tin","Một loại mạng máy tính"],k:1,e:"Hệ QTCSDL là phần mềm chuyên dụng hỗ trợ lưu trữ, cập nhật, truy xuất và bảo mật dữ liệu."},
+ {c:"Chức năng định nghĩa dữ liệu",q:"Đâu là chức năng thuộc nhóm định nghĩa dữ liệu?",a:["Thêm một học sinh mới vào danh sách","Tìm học sinh có điểm cao nhất","Khai báo tên CSDL và tạo lập cấu trúc bên trong CSDL","In danh sách học sinh"],k:2,e:"Nhóm định nghĩa dữ liệu gồm khai báo tên CSDL, tạo lập hoặc sửa đổi cấu trúc và thiết lập ràng buộc toàn vẹn."},
+ {c:"Chức năng cập nhật và truy xuất",q:"Thao tác nào sau đây là cập nhật dữ liệu?",a:["Tìm danh sách học sinh lớp 11A","Sắp xếp học sinh theo điểm","Thêm, xóa hoặc sửa thông tin học sinh","Xem báo cáo thống kê"],k:2,e:"Cập nhật dữ liệu là nhập, thêm, xóa hoặc sửa dữ liệu đã lưu trong CSDL."},
+ {c:"Chức năng cập nhật và truy xuất",q:"Truy xuất dữ liệu có nghĩa là gì?",a:["Khai thác dữ liệu theo các tiêu chí khác nhau","Xóa toàn bộ dữ liệu","Tạo mật khẩu cho máy tính","Sao lưu dữ liệu sang USB"],k:0,e:"Truy xuất là khai thác, tìm kiếm hoặc lấy dữ liệu theo những tiêu chí và yêu cầu nhất định."},
+ {c:"Bảo mật và an toàn",q:"Chức năng kiểm soát quyền truy cập nhằm mục đích gì?",a:["Làm tăng dung lượng ổ cứng","Ngăn mọi người sử dụng máy tính","Kiểm soát ai được phép truy cập và thao tác với dữ liệu","Tự động xóa dữ liệu cũ"],k:2,e:"Bảo mật giúp kiểm soát quyền truy cập, bảo vệ dữ liệu khỏi những truy cập không được phép."},
+ {c:"Bảo mật và an toàn",q:"Vì sao hệ QTCSDL cần có chức năng sao lưu và phục hồi?",a:["Để thay đổi giao diện phần mềm","Để phòng tránh và khôi phục dữ liệu khi xảy ra sự cố","Để tăng số lượng người dùng","Để xóa các dữ liệu trùng lặp tự động"],k:1,e:"Sao lưu tạo bản dự phòng; phục hồi giúp khôi phục dữ liệu khi dữ liệu gốc gặp sự cố."},
+ {c:"Hệ cơ sở dữ liệu nhiều người dùng",q:"Trong hệ QTCSDL nhiều người dùng, phần “chủ” có nhiệm vụ chính là gì?",a:["Thiết kế hình nền cho ứng dụng","Tính toán và xử lý dữ liệu","Chỉ hiển thị kết quả cho người dùng","Quản lí bàn phím và chuột"],k:1,e:"Phần chủ (thường là hệ QTCSDL) đảm nhiệm việc tính toán và xử lý dữ liệu."},
+ {c:"Phần mềm ứng dụng CSDL",q:"Phần mềm ứng dụng CSDL được tạo ra nhằm mục đích gì?",a:["Thay thế hoàn toàn hệ QTCSDL","Giúp người dùng khai thác thông tin từ CSDL thuận tiện theo yêu cầu cụ thể","Ngắt kết nối mạng giữa các máy tính","Chỉ dùng để sao lưu hệ điều hành"],k:1,e:"Phần mềm ứng dụng tương tác với hệ QTCSDL, cung cấp cách khai thác thông tin phù hợp với nhu cầu người dùng."},
+ {c:"Hệ CSDL tập trung",q:"Đặc điểm chính của hệ CSDL tập trung là gì?",a:["Dữ liệu được lưu trữ trên nhiều máy tính ở nhiều nơi","Dữ liệu được lưu trữ tập trung trên một máy tính","Không cần hệ quản trị CSDL","Chỉ hoạt động khi không có mạng"],k:1,e:"Hệ CSDL tập trung lưu trữ CSDL tại một máy tính; người dùng truy cập thông qua phần mềm ứng dụng."},
+ {c:"Hệ CSDL phân tán",q:"Ví dụ nào phù hợp nhất với hệ CSDL phân tán?",a:["Danh sách học sinh lưu trên một máy tính tại trường","Một tệp văn bản lưu trong USB","Hệ thống ngân hàng có dữ liệu tại nhiều chi nhánh kết nối qua mạng","Bảng điểm viết trên giấy"],k:2,e:"Hệ CSDL phân tán lưu dữ liệu trên nhiều máy tính kết nối mạng, chẳng hạn hệ thống ngân hàng có nhiều chi nhánh."}
+];
+let index=0,score=0,chosen=[];
+const $=id=>document.getElementById(id);
+function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
+function start(){index=0;score=0;chosen=[];hide('start');hide('result');show('game');render()}
+function render(){
+ const q=questions[index];$('counter').textContent=`CÂU ${index+1} / ${questions.length}`;$('scoreNow').textContent=`⭐ ${score} điểm`;$('bar').style.width=`${index/questions.length*100}%`;$('category').textContent=q.c;$('question').textContent=q.q;$('answers').innerHTML='';$('feedback').className='feedback';$('feedback').textContent='';hide('nextBtn');$('hint').textContent='Chọn một đáp án bạn cho là đúng.';
+ q.a.forEach((answer,i)=>{const btn=document.createElement('button');btn.className='answer';btn.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span>${answer}</span>`;btn.addEventListener('click',()=>select(i));$('answers').appendChild(btn)});
+}
+function select(choice){
+ const q=questions[index],buttons=[...$('answers').children],correct=choice===q.k;chosen[index]=choice;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.k)b.classList.add('correct');if(i===choice&&!correct)b.classList.add('wrong')});
+ if(correct)score+=10;$('scoreNow').textContent=`⭐ ${score} điểm`;$('feedback').className=`feedback show ${correct?'good':'bad'}`;$('feedback').innerHTML=`<strong>${correct?'✓ Chính xác!':'✕ Chưa chính xác!'}</strong><br>${q.e}`;$('hint').textContent=correct?'Bạn nhận được 10 điểm.':'Đừng lo, hãy ghi nhớ kiến thức này nhé!';$('nextBtn').textContent=index===questions.length-1?'Xem kết quả':'Câu tiếp theo →';show('nextBtn');$('bar').style.width=`${(index+1)/questions.length*100}%`;
+}
+function next(){if(index<questions.length-1){index++;render()}else finish()}
+function finish(){
+ hide('game');show('result');$('finalScore').textContent=`${score}/100`;
+ let title=score===100?'Xuất sắc!':score>=70?'Làm tốt lắm!':score>=50?'Khá tốt!':'Cố gắng thêm nhé!';
+ $('resultTitle').textContent=title;$('resultText').textContent=`Bạn trả lời đúng ${score/10} trên 10 câu. Hãy xem lại phần giải thích bên dưới để củng cố kiến thức.`;
+ $('review').innerHTML='<h3>Đáp án và giải thích</h3>'+questions.map((q,i)=>`<details><summary>Câu ${i+1}: ${q.q} ${chosen[i]===q.k?'✓':'·'}</summary><p><b>Đáp án đúng: ${'ABCD'[q.k]}.</b> ${q.a[q.k]}<br>${q.e}</p></details>`).join('');
+}
+$('startBtn').addEventListener('click',start);$('nextBtn').addEventListener('click',next);$('againBtn').addEventListener('click',()=>{hide('result');show('start')});
+</script>
+</body>
+</html>
